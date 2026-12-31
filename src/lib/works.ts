@@ -32,13 +32,12 @@ export const projects: Project[] = [
     repo: 'rurikara-homepage-v2'
   },
   {
-    name: 'snowleaf',
+    name: 'SnowLeaf',
     category: 'ブログ',
     description: 'microCMS を利用した個人のご飯ブログ。現在閲覧している SnowLeaf のサイト。',
     technologies: ['Hono', 'microCMS', 'Cloudflare Workers', 'D1'],
     site: '/',
     preview: { file: 'meshi-log.webp' },
-    siteLabel: '飯ログを見る',
     repo: 'microcms-blog-site2'
   },
   {
