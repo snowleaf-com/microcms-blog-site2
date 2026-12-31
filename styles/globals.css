@@ -1430,12 +1430,19 @@
   }
 
   .works-link--github {
-    padding-inline: 0.25rem;
+    justify-content: center;
+    width: 44px;
+    padding: 0;
     border-color: transparent;
-    color: var(--color-text);
     background: transparent;
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
+    color: var(--color-text);
+  }
+
+  .works-link--github img {
+    display: block;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
   }
 
   .works-link:hover {
@@ -1445,8 +1452,7 @@
 
   .works-link--github:hover {
     border-color: transparent;
-    background: transparent;
-    color: var(--color-accent-hover);
+    background: var(--color-accent-soft);
   }
 
   .works-link:focus-visible {

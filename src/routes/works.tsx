@@ -8,22 +8,20 @@ function ProjectLink({ href, label, name }: { href: string; label: string; name:
       class={`works-link${github ? ' works-link--github' : ''}`}
       href={href}
       aria-label={`${name} — ${label}${external ? '（新しいタブ）' : ''}`}
+      title={github ? `${name} の GitHub リポジトリ` : undefined}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
     >
       {github ? (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.6-1.3 5.6-6A4.7 4.7 0 0 0 18.5 6a4.4 4.4 0 0 0-.1-3.4s-1-.3-3.4 1.3a12 12 0 0 0-6 0C6.6 2.3 5.6 2.6 5.6 2.6A4.4 4.4 0 0 0 5.5 6a4.7 4.7 0 0 0-1.3 3.6c0 4.7 2.9 5.7 5.6 6A3 3 0 0 0 9 17.9v3.4" />
-        </svg>
+        <img src="/works/github-invertocat.webp" width={24} height={24} alt="" aria-hidden="true" />
       ) : (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          {external ? (
-            <><path d="M13 5h6v6M19 5l-9 9" /><path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" /></>
-          ) : (
-            <><rect x="4" y="5" width="16" height="14" rx="2" /><path d="M4 9h16" /></>
-          )}
-        </svg>
+        <>
+          <span>{label}</span>
+          <svg viewBox="3 3 14 14" fill="currentColor" aria-hidden="true">
+            <path d="M14.93,9.36a.38.38,0,0,0-.37.38V13a.76.76,0,0,1-.75.75H6.19A.76.76,0,0,1,5.44,13V6.89a.75.75,0,0,1,.75-.74h3.94a.38.38,0,0,0,.38-.38.37.37,0,0,0-.38-.37H6.19a1.5,1.5,0,0,0-1.5,1.49V13a1.51,1.51,0,0,0,1.5,1.5h7.62a1.51,1.51,0,0,0,1.5-1.5V9.74A.38.38,0,0,0,14.93,9.36Z" />
+            <path d="M12.06,6.18H14L9.61,9.81a.38.38,0,0,0,.24.67.38.38,0,0,0,.24-.09l4.45-3.7,0,1.56a.38.38,0,0,0,.37.37h0a.38.38,0,0,0,.38-.38l0-2.42a.37.37,0,0,0-.37-.37l-2.85,0h0a.38.38,0,0,0,0,.75Z" />
+          </svg>
+        </>
       )}
-      <span>{label}</span>
     </a>
   );
 }
@@ -80,7 +78,6 @@ export function WorksPage() {
           <h1>制作物</h1>
           <p>個人で開発・運営している Web サービスやツール、技術検証を紹介します。</p>
         </div>
-        <ProjectLink href="https://github.com/snowleaf-com" name="SnowLeaf" label="GitHub プロフィール" />
       </header>
 
       <section class="works-section" aria-labelledby="works-projects">
