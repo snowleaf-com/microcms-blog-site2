@@ -1291,10 +1291,6 @@
     background: var(--color-paper);
   }
 
-  .works-card--featured {
-    border-top: 3px solid var(--color-accent);
-  }
-
   .works-card--preview {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;

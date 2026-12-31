@@ -30,7 +30,7 @@ function ProjectLink({ href, label, name }: { href: string; label: string; name:
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <article class={`works-card${project.featured ? ' works-card--featured' : ''}${project.preview ? ' works-card--preview' : ''}`}>
+    <article class={`works-card${project.preview ? ' works-card--preview' : ''}`}>
       <div class="works-card__content">
         <div class="works-card__body">
           <div class="works-card__meta">
