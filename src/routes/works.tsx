@@ -39,6 +39,7 @@ function ProjectCard({ project }: { project: Project }) {
           </div>
           <h3 class="works-card__title">{project.name}</h3>
           <p class="works-card__description">{project.description}</p>
+          <p class="works-tech__label">使用技術</p>
           <ul class="works-tech" aria-label="使用技術">
             {project.technologies.map((technology) => <li key={technology} data-technology={technology}>{technology}</li>)}
           </ul>
