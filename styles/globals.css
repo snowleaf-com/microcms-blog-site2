@@ -1278,16 +1278,14 @@
 
   .works-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.85rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
   }
 
   .works-card {
-    display: flex;
+    display: grid;
     min-width: 0;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 1.2rem;
+    gap: 1.5rem;
     padding: 1.5rem;
     border: 1px solid var(--color-line);
     background: var(--color-paper);
@@ -1295,6 +1293,42 @@
 
   .works-card--featured {
     border-top: 3px solid var(--color-accent);
+  }
+
+  .works-card--preview {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .works-card__content {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .works-preview {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .works-preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 646;
+    object-fit: contain;
+    background: var(--color-paper-soft);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+  }
+
+  .works-preview figcaption {
+    margin-top: 0.35rem;
+    font-size: 0.78rem;
+    text-align: right;
+    color: var(--color-muted);
   }
 
   .works-card__meta {
@@ -1334,37 +1368,71 @@
   }
 
   .works-tech li {
-    padding: 0.2rem 0.5rem;
-    border: 1px solid var(--color-line);
-    background: var(--color-paper-soft);
-    color: var(--color-muted);
-    font-size: 0.78rem;
-    line-height: 1.5;
+    --works-tech-color: var(--color-muted);
+    padding: 0.3rem 0.6rem;
+    border: 1px solid color-mix(in srgb, var(--works-tech-color) 22%, var(--color-paper));
+    background: color-mix(in srgb, var(--works-tech-color) 9%, var(--color-paper));
+    color: var(--works-tech-color);
+    border-radius: 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    line-height: 1.4;
   }
+
+  .works-tech [data-technology="TypeScript"] { --works-tech-color: #245d9d; }
+  .works-tech [data-technology="React"] { --works-tech-color: #087c98; }
+  .works-tech [data-technology="Hono"] { --works-tech-color: #b64912; }
+  .works-tech [data-technology="Tailwind CSS"] { --works-tech-color: #087f90; }
+  .works-tech [data-technology^="Cloudflare Workers"] { --works-tech-color: #ad4e12; }
+  .works-tech [data-technology="D1"] { --works-tech-color: #956010; }
+  .works-tech [data-technology="GitHub Actions"] { --works-tech-color: #315c9f; }
+  .works-tech [data-technology="microCMS"] { --works-tech-color: #247253; }
+  .works-tech [data-technology="HTMX"] { --works-tech-color: #4657ab; }
+  .works-tech [data-technology="WebAuthn"] { --works-tech-color: #5d6376; }
+  .works-tech [data-technology="JavaScript"] { --works-tech-color: #806000; }
+  .works-tech [data-technology="Three.js"] { --works-tech-color: #484f53; }
+  .works-tech [data-technology="Rust"] { --works-tech-color: #9f4c2d; }
+  .works-tech [data-technology="QEMU"] { --works-tech-color: #80549d; }
+  .works-tech [data-technology="SQL"] { --works-tech-color: #2e658c; }
 
   .works-card__links {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0.6rem 1.25rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--color-line);
+    gap: 0.6rem 0.75rem;
   }
 
   .works-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.45rem;
     min-height: 44px;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid var(--color-accent-soft-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-accent-soft);
     color: var(--color-accent-hover);
     font-weight: 600;
     font-size: 0.9rem;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+    text-decoration: none;
+    transition: background-color 0.15s, border-color 0.15s;
+  }
+
+  .works-link svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: none;
+  }
+
+  .works-link--github {
+    border-color: var(--color-line);
+    color: var(--color-text);
+    background: var(--color-paper);
   }
 
   .works-link:hover {
-    color: var(--color-text);
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
   }
 
   .works-link:focus-visible {
@@ -1375,6 +1443,12 @@
   .works-card__private {
     font-size: 0.85rem;
     color: var(--color-muted);
+  }
+
+  @media screen and (max-width: 767px) {
+    .works-card--preview {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   @media screen and (max-width: 640px) {
