@@ -23,7 +23,7 @@ export const projects: Project[] = [
     featured: true
   },
   {
-    name: 'Rurikara Homepage',
+    name: 'るりから鍼灸・接骨院ホームページ',
     category: 'Web サイト',
     description: '治療院のホームページ。デザインから開発、運用・保守まで担当。',
     technologies: ['Hono', 'TypeScript', 'Tailwind CSS', 'Cloudflare Workers'],
@@ -32,7 +32,7 @@ export const projects: Project[] = [
     repo: 'rurikara-homepage-v2'
   },
   {
-    name: 'Meshi Log',
+    name: 'snowleaf',
     category: 'ブログ',
     description: 'microCMS を利用した個人のご飯ブログ。現在閲覧している SnowLeaf のサイト。',
     technologies: ['Hono', 'microCMS', 'Cloudflare Workers', 'D1'],
@@ -53,7 +53,7 @@ export const projects: Project[] = [
     status: 'アクセス制限あり'
   },
   {
-    name: 'Sengoku Nihonshi.NET',
+    name: '戦国日本史.NET',
     category: 'オンラインゲーム',
     description: '日本の戦国時代を舞台にした非同期型オンライン戦略ゲーム。',
     technologies: ['Hono', 'HTMX', 'Cloudflare Workers', 'D1', 'WebAuthn'],
@@ -63,7 +63,7 @@ export const projects: Project[] = [
     status: '開発中'
   },
   {
-    name: 'Lawn Care Calculator',
+    name: 'お庭用 お役立ち計算ソフト集',
     category: '計算ツール',
     description: '芝生やガーデニングに使う薬剤の希釈計算ができるツール。',
     technologies: ['JavaScript', 'Three.js'],
