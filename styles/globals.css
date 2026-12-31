@@ -1235,3 +1235,159 @@
     }
   }
 }
+
+/* --- Works: portfolio directory --- */
+@layer components {
+  .works-page {
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+  }
+
+  .works-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .works-header h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 2.65rem);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .works-header p {
+    margin: 0.6rem 0 0;
+    color: var(--color-muted);
+    line-height: 1.8;
+  }
+
+  .works-section {
+    margin-top: 2rem;
+  }
+
+  .works-section h2 {
+    margin: 0 0 0.9rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .works-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.2rem;
+    padding: 1.5rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+  }
+
+  .works-card--featured {
+    border-top: 3px solid var(--color-accent);
+  }
+
+  .works-card__meta {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+  }
+
+  .works-card__status {
+    padding-left: 0.75rem;
+    border-left: 1px solid var(--color-line);
+  }
+
+  .works-card__title {
+    margin: 0.55rem 0 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .works-card__description {
+    margin: 0.55rem 0 0;
+    line-height: 1.8;
+  }
+
+  .works-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .works-tech li {
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper-soft);
+    color: var(--color-muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .works-card__links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .works-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    color: var(--color-accent-hover);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .works-link:hover {
+    color: var(--color-text);
+  }
+
+  .works-link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .works-card__private {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+  }
+
+  @media screen and (max-width: 640px) {
+    .works-page {
+      padding-top: 1.5rem;
+    }
+
+    .works-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .works-card {
+      padding: 1.2rem;
+    }
+  }
+}

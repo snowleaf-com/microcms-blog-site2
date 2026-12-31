@@ -3,26 +3,29 @@ import { TagCard } from './tag-card';
 
 type FooterProps = {
   tags: Tag[];
+  showTags?: boolean;
 };
 
-export function Footer({ tags }: FooterProps) {
+export function Footer({ tags, showTags = true }: FooterProps) {
   return (
     <footer class="site-footer mt-10 border-t border-(--color-line) bg-(--color-bg)">
       <div class="l-main py-10 md:py-12 grid gap-10 md:gap-12">
-        <section>
-          <h3 class="footer-section-title">タグ</h3>
-          <div class="flex flex-wrap justify-center gap-2">
-            <TagCard name="すべて" href="/" />
-            {tags.map((tag) => (
-              <TagCard key={tag.id} name={tag.name} href={`/tag/${tag.id}`} />
-            ))}
-          </div>
-        </section>
+        {showTags ? (
+          <section>
+            <h3 class="footer-section-title">タグ</h3>
+            <div class="flex flex-wrap justify-center gap-2">
+              <TagCard name="すべて" href="/" />
+              {tags.map((tag) => (
+                <TagCard key={tag.id} name={tag.name} href={`/tag/${tag.id}`} />
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         <section class="text-center">
           <h3 class="footer-section-title">このサイトについて</h3>
           <p class="m-0 text-(--color-muted) leading-[1.9] text-sm text-pretty">
-            SnowLeafは、趣味ブログとして始まりましたが、今はご飯ブログとなっています。今後は他の趣味についても書くスペースを作る予定です。
+            SnowLeafは、ご飯の記録や個人開発の制作物を紹介するサイトです。
           </p>
         </section>
       </div>

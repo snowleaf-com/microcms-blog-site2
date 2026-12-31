@@ -26,6 +26,7 @@ import { DesignSystemPage } from './routes/design';
 import { HomePage } from './routes/home';
 import { NotFoundPage } from './routes/not-found';
 import { TagPage } from './routes/tag';
+import { WorksPage } from './routes/works';
 import type { AppEnv } from './types';
 
 const app = new Hono<AppEnv>();
@@ -351,6 +352,20 @@ app.get('/tag/:id', pageCache, async (c) => {
       tags={tags}
     >
       <TagPage currentTag={currentTag} posts={posts.contents} pager={pager} />
+    </Layout>
+  );
+});
+
+app.get('/works', pageCache, (c) => {
+  return c.html(
+    <Layout
+      pathname={c.req.path}
+      title="制作物 | SnowLeaf"
+      description="SnowLeaf が開発した Web サービス、ツール、Web サイト、技術検証の一覧。"
+      tags={[]}
+      showBlogTags={false}
+    >
+      <WorksPage />
     </Layout>
   );
 });

@@ -21,6 +21,7 @@ type LayoutProps = {
   scripts?: string[];
   preloads?: Preload[];
   pathname?: string;
+  showBlogTags?: boolean;
 };
 
 export function Layout({
@@ -30,7 +31,8 @@ export function Layout({
   children,
   scripts = [],
   preloads = [],
-  pathname = '/'
+  pathname = '/',
+  showBlogTags = true
 }: LayoutProps) {
   const pageScripts = ['/media.js', '/nav.js', ...scripts];
 
@@ -80,7 +82,7 @@ export function Layout({
         <body class="font-sans antialiased">
           <Header pathname={pathname} />
           {children}
-          <Footer tags={tags} />
+          <Footer tags={tags} showTags={showBlogTags} />
           {pageScripts.map((src) =>
             src.includes('challenges.cloudflare.com') ? (
               <script key={src} src={src} async defer />

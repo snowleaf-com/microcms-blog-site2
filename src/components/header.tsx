@@ -8,7 +8,7 @@ type NavItem = {
 const NAV_ITEMS: NavItem[] = [
   { label: '飯ログ', href: '/' },
   { label: '趣味ログ', href: '/hobby', preview: true },
-  { label: '制作物', href: '/works', preview: true },
+  { label: '制作物', href: '/works' },
   { label: 'About', href: '/about', preview: true }
 ];
 
@@ -48,7 +48,7 @@ function NavLinks({
               {...(item.preview
                 ? {
                     'aria-disabled': 'true',
-                    tabindex: '-1',
+                    tabindex: -1,
                     title: '準備中'
                   }
                 : {})}
