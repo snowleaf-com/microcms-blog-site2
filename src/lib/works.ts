@@ -17,7 +17,7 @@ export const projects: Project[] = [
     name: 'Patch Radar',
     category: 'セキュリティ',
     description: '何を、どのバージョンへ更新すべきか。公式情報をもとに脆弱性・影響範囲・修正版を確認できる公開監視サービス。',
-    technologies: ['TypeScript', 'Void', 'React', 'Cloudflare Workers', 'D1', 'GitHub Actions'],
+    technologies: ['TypeScript', 'Void', 'React', 'Cloudflare Workers', 'D1'],
     site: 'https://radar.snow-leaf.com/',
     preview: { file: 'patch-radar.webp' },
     featured: true
