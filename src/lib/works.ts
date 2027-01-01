@@ -35,7 +35,7 @@ export const projects: Project[] = [
     name: 'SnowLeaf',
     category: 'ブログ',
     description: 'microCMS を利用した個人のご飯ブログ。現在閲覧している SnowLeaf のサイト。',
-    technologies: ['Hono', 'microCMS', 'Cloudflare Workers', 'D1'],
+    technologies: ['Hono', 'TypeScript', 'microCMS', 'Cloudflare Workers', 'D1'],
     site: '/',
     preview: { file: 'meshi-log.webp' },
     repo: 'microcms-blog-site2'
